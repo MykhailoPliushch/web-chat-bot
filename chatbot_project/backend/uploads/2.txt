@@ -1,0 +1,9 @@
+CREATE PROCEDURE KeywordsByArticle
+AS
+BEGIN
+    SELECT 
+        id_article,
+        STRING_AGG(id_data, ', ') AS keywords
+    FROM key_words
+    GROUP BY id_article;
+END;
